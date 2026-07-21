@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Bloco 03 · People &amp; places — Gustavo &amp; Letícia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Public+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    /* palette from Colour Palette Inspiration board */
+    --paper:#FBFAF6;
+    --paper-2:#FFFFFF;
+    --board:#E6DFD1;   /* kraft board */
+    --ink:#2C3A4F;
+    --ink-soft:#6A7688;
+    --stamp:#CE7040;   /* terracotta */
+    --teal:#5D7189;    /* slate blue  */
+    --ochre:#E0A45D;   /* mustard     */
+    --sage:#95A999;    /* sage green  */
+    --blush:#E6C5BD;   /* blush pink  */
+    --bluegrey:#B3BEC4;/* blue-grey   */
+    --line:#E2DDD3;
+    --tape:rgba(224,164,93,.34);
+    --shadow: 0 1px 0 rgba(44,58,79,.04), 0 10px 26px -16px rgba(44,58,79,.30);
+    --hand:"Caveat", "Comic Sans MS", cursive;
+    --body:"Public Sans", system-ui, -apple-system, sans-serif;
+    --mono:"Space Mono", ui-monospace, "Courier New", monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+  body{margin:0; color:var(--ink); font-family:var(--body); font-size:17px; line-height:1.6; -webkit-font-smoothing:antialiased;
+    background-color:var(--board);
+    background-image:radial-gradient(rgba(44,58,79,.05) 1px, transparent 1px);
+    background-size:18px 18px}
+  .wrap{max-width:940px; margin:0 auto; padding:0 20px}
+
+  nav.itinerary{position:sticky; top:0; z-index:50; background:rgba(230,223,209,.92); backdrop-filter:blur(8px); border-bottom:1px solid #d3cbba}
+  nav.itinerary .wrap{display:flex; gap:6px; align-items:center; overflow-x:auto; padding:9px 20px; scrollbar-width:thin}
+  nav.itinerary a{flex:0 0 auto; text-decoration:none; color:var(--ink-soft); font-family:var(--mono); font-size:12px; letter-spacing:.03em; padding:6px 11px; border-radius:999px; border:1px solid transparent; white-space:nowrap; background:rgba(255,255,255,.5)}
+  nav.itinerary a:hover{color:var(--ink)}
+  nav.itinerary a.active{color:#fff; background:var(--stamp); border-color:var(--stamp)}
+
+  header.hero{padding:34px 0 20px}
+  .hero .eyebrow{font-family:var(--mono); font-size:12px; letter-spacing:.16em; color:var(--stamp); text-transform:uppercase; margin:0 0 6px}
+  .hero h1{font-family:var(--body); font-weight:800; font-size:clamp(30px,5.4vw,48px); line-height:1.04; margin:0 0 12px; letter-spacing:-.01em}
+  .hero .lead{margin:0 0 18px; max-width:52ch; color:var(--ink-soft)}
+  .cando{display:inline-flex; gap:8px; align-items:flex-start; background:#F5EAE5; border:1px solid var(--blush); color:#7c4a31; padding:10px 14px; border-radius:10px; font-size:15px; max-width:56ch}
+  .cando b{color:var(--stamp)}
+
+  /* polaroid cluster */
+  .cluster{display:flex; flex-wrap:wrap; gap:6px; margin:26px 0 6px; padding-left:6px}
+  .polaroid{position:relative; background:#fff; padding:9px 9px 14px; border-radius:3px; box-shadow:0 10px 22px -10px rgba(44,58,79,.5); width:148px}
+  .polaroid .photo{height:120px; border-radius:2px; display:grid; place-items:center; font-size:46px}
+  .polaroid .cap{font-family:var(--hand); text-align:center; margin-top:7px; color:var(--ink); font-size:20px; line-height:1}
+  .polaroid::before{content:""; position:absolute; top:-11px; left:50%; width:74px; height:22px; background:var(--tape); transform:translateX(-50%) rotate(-3deg); box-shadow:0 1px 2px rgba(0,0,0,.06)}
+  .polaroid:nth-child(1){transform:rotate(-4deg)}
+  .polaroid:nth-child(2){transform:rotate(2.5deg); margin-top:14px}
+  .polaroid:nth-child(3){transform:rotate(-1.5deg)}
+
+  main{padding:12px 0 40px}
+  section{padding:30px 0; border-top:1px dashed #cfc7b6}
+  .stop{display:flex; align-items:center; gap:12px; margin:0 0 8px}
+  .pin{flex:0 0 auto; width:32px; height:32px; border-radius:50%; background:radial-gradient(circle at 34% 30%, #f0a279, var(--stamp)); color:#fff; display:grid; place-items:center; font-weight:800; font-size:13px; box-shadow:0 4px 7px -1px rgba(44,58,79,.4), inset 0 -2px 3px rgba(0,0,0,.15)}
+  .stop .lab{font-family:var(--mono); font-size:12.5px; letter-spacing:.1em; color:var(--ink-soft); text-transform:uppercase}
+  h2{font-family:var(--body); font-weight:800; font-size:clamp(23px,3.4vw,30px); margin:2px 0 6px; letter-spacing:-.01em}
+  .sub{color:var(--ink-soft); margin:0 0 18px; max-width:64ch}
+
+  .card{position:relative; background:var(--paper-2); border:1px solid var(--line); border-radius:8px; padding:20px 22px; box-shadow:0 10px 24px -14px rgba(44,58,79,.4)}
+  .grid{display:grid; gap:18px}
+  @media(min-width:720px){ .grid.cols-2{grid-template-columns:repeat(2,1fr)} }
+
+  .g-card{border-left:4px solid var(--sage)}
+  .g-card h3{font-family:var(--body); font-weight:800; font-size:18px; margin:0 0 2px}
+  .g-card .tag{font-family:var(--mono); font-size:11px; color:#6f8b74; letter-spacing:.1em; text-transform:uppercase}
+  ul.clean{list-style:none; margin:10px 0 0; padding:0}
+  ul.clean li{padding:6px 0; border-bottom:1px dashed var(--line)}
+  ul.clean li:last-child{border-bottom:0}
+  .ex{font-weight:600}
+  .pt{color:var(--ink-soft); font-size:14.5px}
+  .en-chip{font-family:var(--mono); font-size:12.5px; background:#E6ECEE; color:#41525f; padding:2px 7px; border-radius:6px; display:inline-block; margin:2px 2px}
+
+  .prompts{display:grid; gap:10px}
+  .prompt{display:flex; gap:12px; align-items:flex-start; background:var(--paper-2); border:1px solid var(--line); border-radius:10px; padding:12px 14px}
+  .prompt .q{font-family:var(--hand); font-size:22px; color:var(--stamp); font-weight:700; line-height:1.1}
+
+  .vocab{display:grid; gap:6px}
+  .vrow{display:flex; justify-content:space-between; gap:16px; padding:8px 0; border-bottom:1px dashed var(--line)}
+  .vrow:last-child{border-bottom:0}
+  .vrow .en{font-weight:600}
+  .vrow .pt{text-align:right}
+
+  details.reveal{margin-top:14px; border:1px solid var(--line); border-radius:10px; background:var(--paper-2); overflow:hidden}
+  details.reveal>summary{cursor:pointer; list-style:none; padding:12px 16px; font-family:var(--mono); font-size:13px; color:#4a5d78; font-weight:700; letter-spacing:.04em}
+  details.reveal>summary::-webkit-details-marker{display:none}
+  details.reveal>summary::before{content:"▸ ";}
+  details.reveal[open]>summary::before{content:"▾ ";}
+  details.reveal .inner{padding:0 16px 16px}
+
+  .checklist{list-style:none; margin:8px 0 0; padding:0}
+  .checklist li{display:flex; gap:12px; align-items:flex-start; padding:9px 0; border-bottom:1px dashed var(--line)}
+  .checklist li:last-child{border-bottom:0}
+  .checklist input{width:20px; height:20px; margin-top:2px; accent-color:var(--teal); flex:0 0 auto}
+  .checklist label{cursor:pointer}
+  .checklist input:checked + label{color:var(--ink-soft); text-decoration:line-through}
+
+  .song{display:flex; gap:18px; align-items:center; flex-wrap:wrap}
+  .song .disc{width:60px;height:60px;border-radius:50%;background:repeating-radial-gradient(circle at 50% 50%, var(--ink) 0 2px, #3c4c60 2px 4px);display:grid;place-items:center;flex:0 0 auto}
+  .song .disc::after{content:""; width:13px;height:13px;border-radius:50%;background:var(--ochre)}
+  .video{position:relative; margin-top:16px; padding-bottom:56.25%; height:0; border-radius:10px; overflow:hidden; border:1px solid var(--line); background:#000}
+  .video iframe{position:absolute; inset:0; width:100%; height:100%}
+  a.ytbtn{display:inline-flex; align-items:center; gap:8px; margin-top:12px; text-decoration:none; background:var(--stamp); color:#fff; font-family:var(--mono); font-size:13px; font-weight:700; letter-spacing:.04em; padding:10px 16px; border-radius:10px}
+  a.ytbtn:hover{background:#b15c33}
+  .rt-card{background:linear-gradient(180deg,#F7ECE7,#FBF5F1); border:1px solid var(--blush)}
+  .rt-card .lead-note{color:#7c4a31; margin:0 0 12px; font-family:var(--hand); font-size:21px}
+
+  a.link{color:#4a5d78; text-decoration:underline; text-underline-offset:2px}
+  a.link:hover{color:var(--stamp)}
+
+  .teacher{border:1px dashed var(--stamp); border-radius:12px; background:#FBF1EB; margin-top:6px}
+  .teacher summary{cursor:pointer; list-style:none; padding:14px 18px; font-family:var(--mono); font-size:13px; color:var(--stamp); font-weight:700; letter-spacing:.06em}
+  .teacher summary::-webkit-details-marker{display:none}
+  .teacher .inner{padding:0 18px 18px}
+  .teacher h4{font-family:var(--body); font-weight:800; margin:14px 0 4px; font-size:16px}
+
+  footer{border-top:1px dashed #cfc7b6; padding:24px 0 60px; color:var(--ink-soft); font-size:14px}
+  .murphy{display:flex; gap:8px; flex-wrap:wrap; margin:10px 0 0}
+  .murphy span{font-family:var(--mono); font-size:12px; background:var(--paper-2); border:1px solid var(--line); padding:4px 9px; border-radius:6px}
+
+  :focus-visible{outline:3px solid var(--ochre); outline-offset:2px; border-radius:4px}
+
+  @media print{
+    nav.itinerary{display:none}
+    body{background:#fff}
+    .card,.polaroid{box-shadow:none}
+    details.reveal[open] .inner, details.teacher[open] .inner{display:block}
+    section{page-break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+
+<nav class="itinerary" aria-label="Lesson sections">
+  <div class="wrap">
+    <a href="#top">📌 BLOCO 03</a>
+    <a href="#s1">01 · Warm-up</a>
+    <a href="#s2">02 · Grammar</a>
+    <a href="#s3">03 · Speaking</a>
+    <a href="#s4">04 · Vocabulary</a>
+    <a href="#s5">05 · Role play</a>
+    <a href="#s6">06 · Production</a>
+    <a href="#srt">07 · Real Talk</a>
+    <a href="#s7">08 · Song</a>
+    <a href="#s8">09 · Homework</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Bloco 03 · People &amp; places · A1 → A2</p>
+    <h1>People &amp; places</h1>
+    <p class="lead">Vamos aprender a <b>descrever</b>: pessoas, a sua casa e a sua cidade. Ferramentas: <em>possessives</em>, <em>there is / there are</em>, <em>have got</em> e <em>adjetivos</em>.</p>
+    <div class="cando"><span>🎯</span><span><b>Goal:</b> you can describe people (looks &amp; personality) and places (your home &amp; your city) in English.</span></div>
+
+    <div class="cluster" aria-hidden="true">
+      <div class="polaroid"><div class="photo" style="background:#F0DAD3">🧑</div><div class="cap">my best friend</div></div>
+      <div class="polaroid"><div class="photo" style="background:#DCE6DC">🏠</div><div class="cap">my house</div></div>
+      <div class="polaroid"><div class="photo" style="background:#DBE2E7">🏙️</div><div class="cap">my city</div></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- 01 WARM-UP -->
+  <section id="s1">
+    <p class="stop"><span class="pin">01</span><span class="lab">Warm-up · aquecimento</span></p>
+    <h2>Describe it in 3 words 🗣️</h2>
+    <p class="sub">Só conversar pra aquecer. O professor pergunta, vocês respondem do jeito que sair.</p>
+    <div class="prompts">
+      <div class="prompt"><span class="q">?</span><span>Describe your best friend in 3 words.</span></div>
+      <div class="prompt"><span class="q">?</span><span>What is your city like? Big? Quiet? Crowded?</span></div>
+      <div class="prompt"><span class="q">?</span><span>What's your favorite room in your house? Why?</span></div>
+      <div class="prompt"><span class="q">?</span><span>Who do you look like in your family?</span></div>
+    </div>
+  </section>
+
+  <!-- 02 GRAMMAR -->
+  <section id="s2">
+    <p class="stop"><span class="pin">02</span><span class="lab">Grammar point · a base</span></p>
+    <h2>Four tools to describe 📖</h2>
+    <p class="sub">Quatro ferramentas pra descrever gente e lugares. Leia os exemplos em voz alta.</p>
+    <div class="grid cols-2">
+
+      <div class="card g-card">
+        <span class="tag">Tool 1</span>
+        <h3>Possessives</h3>
+        <p class="pt">de quem é</p>
+        <ul class="clean">
+          <li><span class="en-chip">my</span><span class="en-chip">your</span><span class="en-chip">his</span><span class="en-chip">her</span><span class="en-chip">our</span><span class="en-chip">their</span></li>
+          <li><span class="ex">This is my house.</span> <span class="pt">Esta é a minha casa.</span></li>
+          <li><span class="ex">Her name is Ana.</span></li>
+          <li>'s: <span class="ex">That's Pedro's car.</span> <span class="pt">o carro do Pedro</span></li>
+        </ul>
+      </div>
+
+      <div class="card g-card">
+        <span class="tag">Tool 2</span>
+        <h3>there is / there are</h3>
+        <p class="pt">o que existe no lugar</p>
+        <ul class="clean">
+          <li><span class="ex">There is a park.</span> · <span class="ex">There are two rooms.</span></li>
+          <li>Neg: <span class="ex">There isn't / There aren't…</span></li>
+          <li>Q: <span class="ex">Is there…? Are there any…?</span></li>
+        </ul>
+      </div>
+
+      <div class="card g-card">
+        <span class="tag">Tool 3</span>
+        <h3>have got / has got</h3>
+        <p class="pt">o que a pessoa/lugar tem</p>
+        <ul class="clean">
+          <li><span class="ex">I've got two brothers.</span></li>
+          <li><span class="ex">She's got green eyes.</span></li>
+          <li>Q: <span class="ex">Have you got…?</span> <span class="pt">(= Do you have…?)</span></li>
+        </ul>
+      </div>
+
+      <div class="card g-card">
+        <span class="tag">Tool 4</span>
+        <h3>Adjectives</h3>
+        <p class="pt">como é</p>
+        <ul class="clean">
+          <li><b>Antes</b> do substantivo: <span class="ex">a beautiful old house</span></li>
+          <li>Não têm plural: <span class="ex">two big rooms</span> <span class="pt">(não "bigs")</span></li>
+          <li><span class="ex">She is tall and friendly.</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <details class="reveal">
+      <summary>Quick check — complete / corrija (clique para ver as respostas)</summary>
+      <div class="inner">
+        <ul class="clean">
+          <li>1. This is ___ (eu) sister. → <strong>my</strong> sister.</li>
+          <li>2. ___ two bathrooms in my house. → <strong>There are</strong> two bathrooms.</li>
+          <li>3. She ___ (have got) long hair. → She <strong>has got</strong> long hair.</li>
+          <li>4. a house old beautiful → a <strong>beautiful old house</strong>.</li>
+          <li>5. That is ___ (Ana) car. → That is <strong>Ana's</strong> car.</li>
+        </ul>
+      </div>
+    </details>
+  </section>
+
+  <!-- 03 SPEAKING -->
+  <section id="s3">
+    <p class="stop"><span class="pin">03</span><span class="lab">Speaking · guess who / where</span></p>
+    <h2>Guess the person or place 🕵️</h2>
+    <p class="sub">Um descreve uma pessoa OU um lugar (sem dizer o nome), o outro adivinha. Usem adjetivos + have got + there is/are.</p>
+    <div class="prompts">
+      <div class="prompt"><span class="q">A</span><span>This person is tall and funny. He's got a beard… Who is it?</span></div>
+      <div class="prompt"><span class="q">A</span><span>There is a big beach and there are many tourists. Where is it?</span></div>
+      <div class="prompt"><span class="q">B</span><span>Is it…? / Has it got…? / Is there…?</span></div>
+    </div>
+  </section>
+
+  <!-- 04 VOCABULARY -->
+  <section id="s4">
+    <p class="stop"><span class="pin">04</span><span class="lab">Vocabulary</span></p>
+    <h2>People &amp; place words 📝</h2>
+    <p class="sub">Leiam em voz alta e escolham 3 pra usar hoje na conversa.</p>
+    <div class="grid cols-2">
+      <div class="card">
+        <span class="tag" style="font-family:var(--mono);font-size:11px;color:#6f8b74;letter-spacing:.1em">🧑 PEOPLE</span>
+        <div class="vocab" style="margin-top:10px">
+          <div class="vrow"><span class="en">tall / short</span><span class="pt">alto / baixo</span></div>
+          <div class="vrow"><span class="en">curly / straight hair</span><span class="pt">cabelo cacheado / liso</span></div>
+          <div class="vrow"><span class="en">good-looking</span><span class="pt">bonito(a)</span></div>
+          <div class="vrow"><span class="en">friendly / shy</span><span class="pt">simpático / tímido</span></div>
+          <div class="vrow"><span class="en">funny</span><span class="pt">engraçado(a)</span></div>
+          <div class="vrow"><span class="en">kind</span><span class="pt">gentil</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <span class="tag" style="font-family:var(--mono);font-size:11px;color:var(--ochre);letter-spacing:.1em">🏠 PLACES</span>
+        <div class="vocab" style="margin-top:10px">
+          <div class="vrow"><span class="en">living room / bedroom</span><span class="pt">sala / quarto</span></div>
+          <div class="vrow"><span class="en">kitchen / bathroom</span><span class="pt">cozinha / banheiro</span></div>
+          <div class="vrow"><span class="en">garden / yard</span><span class="pt">jardim / quintal</span></div>
+          <div class="vrow"><span class="en">crowded / quiet</span><span class="pt">cheio / tranquilo</span></div>
+          <div class="vrow"><span class="en">modern / historic</span><span class="pt">moderno / histórico</span></div>
+          <div class="vrow"><span class="en">lively</span><span class="pt">animado / movimentado</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 ROLE PLAY -->
+  <section id="s5">
+    <p class="stop"><span class="pin">05</span><span class="lab">Role play</span></p>
+    <h2>Show me your place! 🏡</h2>
+    <p class="sub">Um recebe o outro em casa pela primeira vez e faz um "tour". Usem <em>there is/are</em>, <em>have got</em> e adjetivos. Depois troquem.</p>
+    <div class="card">
+      <ul class="clean">
+        <li><span class="q" style="font-family:var(--hand);font-size:22px;color:var(--stamp);font-weight:700">A:</span> Welcome! Come in. This is my living room.</li>
+        <li><span class="q" style="font-family:var(--hand);font-size:22px;color:var(--stamp);font-weight:700">B:</span> Wow, it's big! Is there a garden?</li>
+        <li><span class="q" style="font-family:var(--hand);font-size:22px;color:var(--stamp);font-weight:700">A:</span> Yes, there is. And we've got two bedrooms upstairs.</li>
+        <li><span class="q" style="font-family:var(--hand);font-size:22px;color:var(--stamp);font-weight:700">B:</span> Your house is beautiful! Is your neighborhood quiet?</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 06 PRODUCTION -->
+  <section id="s6">
+    <p class="stop"><span class="pin">06</span><span class="lab">Production · you speak</span></p>
+    <h2>My person &amp; my place ✍️</h2>
+    <p class="sub">Escolham uma pessoa especial e um lugar favorito. Montem 6 frases e falem em voz alta.</p>
+    <div class="card">
+      <ul class="clean">
+        <li><span class="ex">My … is … (a person).</span></li>
+        <li><span class="ex">He/She has got …</span></li>
+        <li><span class="ex">He/She is … and …</span> <span class="pt">(2 adjetivos)</span></li>
+        <li><span class="ex">My favorite place is …</span></li>
+        <li><span class="ex">There is / There are …</span></li>
+        <li><span class="ex">It's … (adjetivo do lugar).</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 07 REAL TALK -->
+  <section id="srt">
+    <p class="stop"><span class="pin">07</span><span class="lab">Real Talk · conversa de verdade</span></p>
+    <h2>No script — just talk 💬</h2>
+    <p class="sub">O momento mais importante: falar de verdade, sem roteiro. Resposta curta já vale — o que conta é <em>tentar</em>.</p>
+    <div class="card rt-card">
+      <p class="lead-note">Escolham 2 ou 3 pra conversar hoje:</p>
+      <ul class="clean">
+        <li>What makes a place feel like "home" for you?</li>
+        <li>Who is the kindest person you know? Why?</li>
+        <li>Do you prefer a big city or a small town? Why?</li>
+        <li>What's one thing you'd change about your city?</li>
+        <li>Who in your family do you look like — and act like?</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 08 SONG -->
+  <section id="s7">
+    <p class="stop"><span class="pin">08</span><span class="lab">Song · learn by singing</span></p>
+    <h2>Just the Way You Are — Bruno Mars 🎵</h2>
+    <div class="card">
+      <div class="song">
+        <div class="disc" aria-hidden="true"></div>
+        <p style="margin:0; flex:1 1 260px">É uma música que <strong>descreve uma pessoa</strong> — cheia de <strong>adjetivos</strong> e de possessivo <strong>her</strong> (her eyes, her hair, her smile). Perfeita pro tema.</p>
+      </div>
+
+      <div class="video">
+        <iframe src="https://www.youtube-nocookie.com/embed/LjhCEhWiKXk" title="Just the Way You Are — Bruno Mars" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+      </div>
+      <a class="ytbtn" href="https://www.youtube.com/watch?v=LjhCEhWiKXk" target="_blank" rel="noopener">▶ Assistir no YouTube</a>
+
+      <ul class="clean" style="margin-top:16px">
+        <li>👂 Anotem os <strong>adjetivos</strong> que ele usa pra descrever ela.</li>
+        <li>✍️ Achem 3 exemplos de <strong>her + substantivo</strong> (possessivo).</li>
+        <li>🎤 Cantem junto — ótima pra pronúncia e entonação.</li>
+      </ul>
+      <p style="margin:14px 0 0">A letra sincronizada está no vídeo e no <a class="link" href="https://lyricstraining.com" target="_blank" rel="noopener">LyricsTraining</a>.</p>
+    </div>
+  </section>
+
+  <!-- 09 HOMEWORK -->
+  <section id="s8">
+    <p class="stop"><span class="pin">09</span><span class="lab">Homework · before next class</span></p>
+    <h2>Your mission home 🏠</h2>
+    <p class="sub">Marquem conforme forem concluindo.</p>
+    <ul class="checklist">
+      <li><input type="checkbox" id="h1"><label for="h1">Descrever uma pessoa e um lugar em <strong>6 frases</strong> (adjetivos + have got + there is/are) e ler em voz alta 3×.</label></li>
+      <li><input type="checkbox" id="h2"><label for="h2">Murphy — exercícios das units <strong>9, 37, 60, 85</strong>.</label></li>
+      <li><input type="checkbox" id="h3"><label for="h3">Ouvir <em>Just the Way You Are</em> e anotar os adjetivos.</label></li>
+    </ul>
+  </section>
+
+  <details class="teacher">
+    <summary>👨‍🏫 Teacher notes — como dividir nas 2 aulas</summary>
+    <div class="inner">
+      <h4>Aula 1 (mais teoria)</h4>
+      <p style="margin:0">Warm-up (01) → Possessives + there is/are, Tools 1 e 2 (02) → Vocabulary (04) → fecha com "Guess the place".</p>
+      <h4>Aula 2 (mais conversação)</h4>
+      <p style="margin:0">Revisão rápida + have got e adjetivos, Tools 3 e 4 (02/03) → Role play (05) → Production (06) → Real Talk (07) → Song (08). Sempre explicação + conversação nas duas.</p>
+      <h4>Can-do alvo</h4>
+      <p style="margin:0">Descrever pessoas (aparência e personalidade) e lugares (casa e cidade) com possessivos, there is/are, have got e adjetivos.</p>
+    </div>
+  </details>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <strong>Referência de gramática · Essential Grammar in Use (Murphy)</strong>
+    <div class="murphy">
+      <span>Unit 9 — have got</span>
+      <span>Unit 37 — there is / there are</span>
+      <span>Unit 60 — my/your/his…</span>
+      <span>Unit 85 — adjectives</span>
+    </div>
+    <p style="margin:16px 0 0">Bloco 03 · <em>People &amp; places</em> — Gustavo &amp; Letícia · English A1 → A2 · <span style="color:var(--ink)">modelo de aula</span></p>
+  </div>
+</footer>
+
+<script>
+  (function(){
+    var links = Array.prototype.slice.call(document.querySelectorAll('nav.itinerary a[href^="#s"]'));
+    var map = {};
+    links.forEach(function(a){ map[a.getAttribute('href').slice(1)] = a; });
+    var sections = Array.prototype.slice.call(document.querySelectorAll('main section[id]'));
+    if('IntersectionObserver' in window){
+      var obs = new IntersectionObserver(function(entries){
+        entries.forEach(function(e){
+          if(e.isIntersecting){
+            links.forEach(function(l){ l.classList.remove('active'); });
+            var a = map[e.target.id];
+            if(a){ a.classList.add('active'); a.scrollIntoView({block:'nearest', inline:'center'}); }
+          }
+        });
+      }, {rootMargin:"-45% 0px -50% 0px", threshold:0});
+      sections.forEach(function(s){ obs.observe(s); });
+    }
+  })();
+</script>
+</body>
+</html>
